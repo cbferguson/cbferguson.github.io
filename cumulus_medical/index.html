@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumulus Medical Center (Demo)</title>
+<style>
+  :root {
+    --teal: #0f766e;
+    --teal-dark: #0b5b55;
+    --teal-light: #e6f4f2;
+    --ink: #1f2933;
+    --muted: #5b6770;
+    --line: #dde5e8;
+    --bg: #f7fafb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.55;
+  }
+  a { color: var(--teal); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  .demo-bar {
+    background: #fff7e0;
+    border-bottom: 1px solid #f0dfa8;
+    color: #6b5a14;
+    font-size: 13px;
+    text-align: center;
+    padding: 6px 12px;
+  }
+
+  header { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 10; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--teal-dark); text-decoration: none; }
+  .nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { color: var(--ink); text-decoration: none; font-size: 15px; }
+  .nav ul a:hover { color: var(--teal); }
+  .btn {
+    display: inline-block; background: var(--teal); color: #fff; text-decoration: none;
+    padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; border: 0; cursor: pointer;
+  }
+  .btn:hover { background: var(--teal-dark); }
+  .btn.ghost { background: #fff; color: var(--teal-dark); border: 1px solid var(--teal); }
+
+  .hero { background: linear-gradient(180deg, var(--teal-light), #fff); padding: 56px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin: 0 0 14px; }
+  .hero p { font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  section { padding: 56px 0; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 30px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .card h3 { margin: 14px 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .icon { width: 52px; height: 52px; border-radius: 12px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; }
+
+  .doctors { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .doc { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px 18px; }
+  .doc svg { width: 112px; height: 112px; }
+  .doc h3 { margin: 12px 0 2px; font-size: 18px; }
+  .doc .role { color: var(--teal-dark); font-weight: 600; font-size: 14px; }
+  .doc p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .info h3 { margin: 0 0 8px; font-size: 18px; }
+  .info p, .info li { color: var(--muted); font-size: 15px; margin: 0; }
+  .info ul { list-style: none; padding: 0; margin: 0; }
+  .info li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 6px 0; }
+
+  footer { background: #12302d; color: #cfe3e0; padding: 32px 0; font-size: 14px; }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo website. This is not a real medical provider. Please do not enter real patient information.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="9" fill="#0f766e"/>
+        <path d="M14 8h6v6h6v6h-6v6h-6v-6H8v-6h6z" fill="#fff"/>
+      </svg>
+      Cumulus Medical Center
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#doctors">Our doctors</a></li>
+      <li><a href="#visit">Hours &amp; contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Caring for your family, close to home.</h1>
+        <p>Primary care, specialist visits and preventive health in one friendly place. Book or cancel an appointment any time with our virtual assistant.</p>
+        <div class="actions">
+          <a class="btn ghost" href="#services">Our services</a>
+        </div>
+      </div>
+      <!-- Illustration: generic clinic building -->
+      <svg viewBox="0 0 480 360" role="img" aria-label="Illustration of a medical center building">
+        <rect width="480" height="360" rx="24" fill="#d5ece8"/>
+        <circle cx="400" cy="70" r="36" fill="#f6e3a1"/>
+        <ellipse cx="110" cy="80" rx="60" ry="20" fill="#fff" opacity=".85"/>
+        <ellipse cx="150" cy="68" rx="40" ry="16" fill="#fff" opacity=".85"/>
+        <rect x="0" y="290" width="480" height="70" fill="#9ccbc3"/>
+        <rect x="90" y="120" width="300" height="180" rx="8" fill="#fff"/>
+        <rect x="90" y="120" width="300" height="34" rx="8" fill="#0f766e"/>
+        <rect x="210" y="190" width="60" height="110" fill="#bfe0db"/>
+        <line x1="240" y1="190" x2="240" y2="300" stroke="#fff" stroke-width="3"/>
+        <g fill="#cfe9e5">
+          <rect x="116" y="176" width="52" height="40" rx="4"/>
+          <rect x="116" y="236" width="52" height="40" rx="4"/>
+          <rect x="312" y="176" width="52" height="40" rx="4"/>
+          <rect x="312" y="236" width="52" height="40" rx="4"/>
+        </g>
+        <circle cx="240" cy="76" r="38" fill="#fff"/>
+        <path d="M232 54h16v16h16v16h-16v16h-16V86h-16V70h16z" fill="#0f766e"/>
+        <g fill="#2f8f83">
+          <circle cx="60" cy="280" r="22"/><rect x="56" y="290" width="8" height="26"/>
+          <circle cx="425" cy="284" r="18"/><rect x="421" y="292" width="8" height="24"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Our services</h2>
+      <p class="lead">Everyday and specialist care from a team that listens.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </div>
+          <h3>Primary care</h3>
+          <p>Checkups, vaccines, and care for ongoing conditions.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          </div>
+          <h3>Heart health</h3>
+          <p>Screenings and follow-up care with our cardiology team.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>Urgent care</h3>
+          <p>Walk-in visits for minor injuries and sudden illness.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <h3>Lab &amp; imaging</h3>
+          <p>Blood tests and X-rays on site, with results shared online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="doctors">
+    <div class="wrap">
+      <h2>Meet our doctors</h2>
+      <p class="lead">Choose a doctor when you book an appointment.</p>
+      <div class="doctors">
+        <div class="doc">
+          <svg viewBox="0 0 112 112" role="img" aria-label="Doctor illustration">
+            <circle cx="56" cy="56" r="56" fill="#d5ece8"/>
+            <circle cx="56" cy="44" r="18" fill="#f2c9a6"/>
+            <path d="M38 40c0-12 8-20 18-20s18 8 18 20c-6-6-12-8-18-8s-12 2-18 8z" fill="#5b3a29"/>
+            <path d="M18 104c2-22 18-34 38-34s36 12 38 34z" fill="#fff"/>
+            <path d="M44 72l12 16 12-16" fill="none" stroke="#0f766e" stroke-width="3"/>
+            <circle cx="56" cy="92" r="4" fill="#0f766e"/>
+          </svg>
+          <h3>Dr. Brown</h3>
+          <div class="role">Family medicine</div>
+          <p>Checkups and care for every age.</p>
+        </div>
+        <div class="doc">
+          <svg viewBox="0 0 112 112" role="img" aria-label="Doctor illustration">
+            <circle cx="56" cy="56" r="56" fill="#e9e4f7"/>
+            <circle cx="56" cy="44" r="18" fill="#c68b64"/>
+            <path d="M38 42c0-14 8-22 18-22s18 8 18 22c-4-8-10-10-18-10s-14 2-18 10z" fill="#1f1a17"/>
+            <path d="M18 104c2-22 18-34 38-34s36 12 38 34z" fill="#fff"/>
+            <path d="M44 72l12 16 12-16" fill="none" stroke="#6b4fc4" stroke-width="3"/>
+            <circle cx="56" cy="92" r="4" fill="#6b4fc4"/>
+          </svg>
+          <h3>Dr. Brooks</h3>
+          <div class="role">Cardiology</div>
+          <p>Heart screenings and long-term care plans.</p>
+        </div>
+        <div class="doc">
+          <svg viewBox="0 0 112 112" role="img" aria-label="Doctor illustration">
+            <circle cx="56" cy="56" r="56" fill="#fbe6d4"/>
+            <circle cx="56" cy="44" r="18" fill="#e8b68e"/>
+            <path d="M36 46c-2-16 8-26 20-26s22 10 20 26c-2-10-8-14-20-14s-18 4-20 14z" fill="#a1663a"/>
+            <path d="M18 104c2-22 18-34 38-34s36 12 38 34z" fill="#fff"/>
+            <path d="M44 72l12 16 12-16" fill="none" stroke="#d9772b" stroke-width="3"/>
+            <circle cx="56" cy="92" r="4" fill="#d9772b"/>
+          </svg>
+          <h3>Dr. Vasquez</h3>
+          <div class="role">Pediatrics</div>
+          <p>Gentle care for babies, kids and teens.</p>
+        </div>
+        <div class="doc">
+          <svg viewBox="0 0 112 112" role="img" aria-label="Doctor illustration">
+            <circle cx="56" cy="56" r="56" fill="#dcebf7"/>
+            <circle cx="56" cy="44" r="18" fill="#8d5a3b"/>
+            <path d="M38 40c0-12 8-20 18-20s18 8 18 20c-6-5-12-6-18-6s-12 1-18 6z" fill="#14100e"/>
+            <path d="M18 104c2-22 18-34 38-34s36 12 38 34z" fill="#fff"/>
+            <path d="M44 72l12 16 12-16" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+            <circle cx="56" cy="92" r="4" fill="#2b6cb0"/>
+          </svg>
+          <h3>Dr. Okafor</h3>
+          <div class="role">Internal medicine</div>
+          <p>Adult care and management of ongoing conditions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <h2>Hours &amp; contact</h2>
+      <p class="lead">Use our virtual assistant to book, check or cancel an appointment.</p>
+      <div class="info">
+        <div>
+          <h3>Office hours</h3>
+          <ul>
+            <li><span>Monday to Friday</span><span>8:00 AM to 6:00 PM</span></li>
+            <li><span>Saturday</span><span>9:00 AM to 1:00 PM</span></li>
+            <li><span>Sunday</span><span>Closed</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>100 Example Street<br>Anytown, USA 00000<br>(555) 010-0100<br>hello@example.com</p>
+        </div>
+        <div>
+          <h3>Book online</h3>
+          <p>Select the chat button at the bottom right to talk to our assistant. You will need your insurance number and phone number.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Cumulus Medical Center</strong> (demo)</p>
+    <p>For emergencies call 911. This page is a demonstration and does not provide medical advice.</p>
+  </div>
+</footer>
+
+<!-- ========================================================================
+     CHATBOT EMBED GOES HERE
+     Paste the web chat embed code that Webex gives you for this AI agent
+     directly below this comment, just above the closing body tag.
+     ======================================================================== -->
+
+</body>
+</html>
